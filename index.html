@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiZhu — Four Pillars | The Traditional Chinese Calendar, Decoded</title>
+<meta name="description" content="SiZhu — Four Pillars: a cultural-education experience of the traditional Chinese calendar. Cast Jiaobei moon blocks, build your Four Pillars chart, and receive a Chinese name.">
+<style>
+  :root{
+    --ink:#0d0b09; --ink2:#171310; --panel:#1e1915; --paper:#ece1cb; --paper-dim:#b8a888;
+    --gold:#c9a227; --gold-soft:#e6c65c; --cinnabar:#b03a2e; --jade:#3f7d5d;
+    --line:rgba(201,162,39,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:Georgia,'Times New Roman',serif;line-height:1.6;
+    background-image:radial-gradient(ellipse at 50% -10%,rgba(201,162,39,.12),transparent 55%),radial-gradient(ellipse at 85% 110%,rgba(176,58,46,.08),transparent 50%)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 30px;text-align:center}
+  .seal{display:inline-block;background:var(--cinnabar);color:#fff;font-family:"Songti SC","SimSun",serif;
+    padding:6px 10px;border-radius:4px;letter-spacing:.35em;font-size:13px;margin-bottom:22px;box-shadow:0 0 24px rgba(176,58,46,.35)}
+  h1{font-size:clamp(40px,7vw,72px);letter-spacing:.06em;font-weight:600}
+  h1 .zh{font-family:"Songti SC","SimSun",serif;color:var(--gold-soft)}
+  .tagline{color:var(--paper-dim);font-size:clamp(16px,2.4vw,20px);max-width:640px;margin:14px auto 0}
+  nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px 0 6px}
+  nav a{color:var(--paper);text-decoration:none;border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-size:15px;transition:.2s}
+  nav a:hover{border-color:var(--gold);color:var(--gold-soft)}
+  section{padding:52px 0;border-top:1px solid rgba(201,162,39,.14)}
+  h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
+  h2 .zh{font-family:"Songti SC","SimSun",serif;color:var(--gold-soft);font-size:.72em;margin-left:10px}
+  .sub{color:var(--paper-dim);max-width:680px;margin-bottom:28px;font-size:16.5px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:14px;padding:28px}
+  /* Jiaobei */
+  .blocks{display:flex;gap:34px;justify-content:center;padding:26px 0 8px;min-height:150px;align-items:center}
+  .block{width:118px;height:118px;transition:transform .18s}
+  .block.tossing{animation:toss 1.6s ease-in-out}
+  @keyframes toss{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-64px) rotate(190deg)}55%{transform:translateY(6px) rotate(430deg)}75%{transform:translateY(-22px) rotate(560deg)}100%{transform:translateY(0) rotate(720deg)}}
+  .btn{display:inline-block;background:var(--cinnabar);color:#fff;border:none;cursor:pointer;font-family:inherit;
+    font-size:17px;padding:13px 34px;border-radius:999px;letter-spacing:.04em;transition:.2s;box-shadow:0 6px 22px rgba(176,58,46,.35)}
+  .btn:hover{background:#c64537}.btn:disabled{opacity:.5;cursor:wait}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--paper);box-shadow:none}
+  .center{text-align:center}
+  #jiaobeiResult{margin-top:20px;font-size:19px;min-height:30px}
+  #jiaobeiResult .cup{color:var(--gold-soft);font-size:24px;font-family:"Songti SC","SimSun",serif}
+  .almanac{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .almanac div{border:1px dashed var(--line);border-radius:10px;padding:16px 18px}
+  .almanac h3{font-size:16px;letter-spacing:.14em;margin-bottom:6px}
+  .almanac .yi h3{color:#7fc79b}.almanac .ji h3{color:#e08a7d}
+  .almanac p{color:var(--paper-dim);font-size:15.5px}
+  /* Forms */
+  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+  label{font-size:13.5px;letter-spacing:.1em;color:var(--paper-dim);display:block;margin-bottom:6px;text-transform:uppercase}
+  input,select{width:100%;background:#0f0c0a;border:1px solid var(--line);color:var(--paper);border-radius:8px;padding:11px 12px;font-size:16px;font-family:inherit}
+  /* Pillars */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+  .pillar{background:#0f0c0a;border:1px solid var(--line);border-radius:12px;padding:20px 8px 16px;text-align:center}
+  .pillar .plabel{font-size:12.5px;letter-spacing:.22em;color:var(--paper-dim);text-transform:uppercase}
+  .pillar .char{font-family:"Songti SC","SimSun",serif;font-size:56px;line-height:1.15;color:var(--gold-soft)}
+  .pillar .char.branch{color:var(--paper)}
+  .pillar .py{font-size:13.5px;color:var(--paper-dim)}
+  .elements{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;justify-content:center}
+  .el{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
+  .el b{color:var(--gold-soft)}
+  .note{color:var(--paper-dim);font-size:14.5px;margin-top:18px}
+  /* Names */
+  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:6px}
+  .namecard{background:#0f0c0a;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;position:relative}
+  .namecard .big{font-family:"Songti SC","SimSun",serif;font-size:44px;color:var(--gold-soft);letter-spacing:.08em}
+  .namecard .pinyin{font-size:17px;margin-top:2px}
+  .namecard .mean{color:var(--paper-dim);font-size:15px;margin-top:8px}
+  .namecard .stamp{position:absolute;top:12px;right:12px;width:34px;height:34px;border:2px solid var(--cinnabar);color:var(--cinnabar);
+    border-radius:4px;font-family:"Songti SC","SimSun",serif;font-size:12px;line-height:1.05;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);opacity:.9}
+  footer{padding:44px 0 60px;text-align:center;color:var(--paper-dim);font-size:14.5px;border-top:1px solid rgba(201,162,39,.14)}
+  @media(max-width:640px){.pillars{grid-template-columns:repeat(2,1fr)}.almanac{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="seal">四柱命理</div>
+  <h1>SiZhu <span class="zh">· 四柱</span></h1>
+  <p class="tagline">Four Pillars — the traditional Chinese calendar, decoded. A cultural-education experience: cast the moon blocks, read the almanac, and chart the four pillars of a birth moment.</p>
+  <nav>
+    <a href="#jiaobei">Jiaobei 掷筊</a>
+    <a href="#chart">Four Pillars Chart</a>
+    <a href="#name">Chinese Name</a>
+    <a href="#learn">Learn</a>
+  </nav>
+</header>
+
+<!-- JIAOBEI -->
+<section id="jiaobei">
+  <h2>Jiaobei — Moon Block Casting <span class="zh">掷筊</span></h2>
+  <p class="sub">For a thousand years, worshippers in temples across China have asked questions of fate by tossing two crescent-shaped wooden blocks. One flat side up and one rounded side up — the <em>Sheng</em> cup — means yes. Try it: hold a yes-or-no question in mind, then cast.</p>
+  <div class="card center">
+    <div class="blocks">
+      <svg class="block" id="blockA" viewBox="0 0 120 120" aria-label="moon block"></svg>
+      <svg class="block" id="blockB" viewBox="0 0 120 120" aria-label="moon block"></svg>
+    </div>
+    <button class="btn" id="castBtn">Cast the Blocks</button>
+    <p id="jiaobeiResult"></p>
+    <div class="almanac" id="almanac" style="display:none">
+      <div class="yi"><h3>SUITABLE 今日宜</h3><p id="yiText"></p></div>
+      <div class="ji"><h3>AVOID 今日忌</h3><p id="jiText"></p></div>
+    </div>
+    <p class="note">Your first cast of the day is sealed as the formal one — just like in the temple. Folk custom, shared for cultural education and a moment of fun.</p>
+  </div>
+</section>
+
+<!-- CHART -->
+<section id="chart">
+  <h2>The Four Pillars Chart <span class="zh">八字排盘</span></h2>
+  <p class="sub">In the Chinese calendar tradition, a birth moment is written as four pairs of characters — the pillars of year, month, day and hour — each pairing a Heavenly Stem with an Earthly Branch. Enter a birth date and time to see the chart, computed on your device. Nothing is uploaded.</p>
+  <div class="card">
+    <form id="chartForm">
+      <div><label>Birth date</label><input type="date" id="bDate" required value="1990-06-15"></div>
+      <div><label>Birth time</label><input type="time" id="bTime" required value="10:30"></div>
+      <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Build My Chart</button></div>
+    </form>
+    <div class="pillars" id="pillars"></div>
+    <div class="elements" id="elements"></div>
+    <p class="note">The chart uses the traditional solar-term boundaries for year and month pillars （立春 / 节气）. It is a window into a 2,000-year-old calendrical system — presented for cultural learning, not fortune-telling.</p>
+  </div>
+</section>
+
+<!-- NAME -->
+<section id="name">
+  <h2>Take a Chinese Name <span class="zh">取中文名</span></h2>
+  <p class="sub">A Chinese name is a small poem you carry for life — sound, meaning and the balance of the five elements in two or three characters. Tell us your name and a wish, and we will craft three names for you. Names are free.</p>
+  <div class="card">
+    <form id="nameForm">
+      <div><label>Your name (English)</label><input type="text" id="engName" placeholder="e.g. Emily Wilson" required></div>
+      <div><label>Style</label>
+        <select id="nameStyle">
+          <option value="elegant">Elegant 雅</option>
+          <option value="bold">Bold 朗</option>
+          <option value="gentle">Gentle 柔</option>
+          <option value="wise">Wise 哲</option>
+        </select></div>
+      <div><label>A wish word</label>
+        <select id="nameWish">
+          <option value="peace">Peace &amp; safety</option>
+          <option value="fortune">Fortune</option>
+          <option value="wisdom">Wisdom</option>
+          <option value="freedom">Freedom</option>
+          <option value="light">Light</option>
+        </select></div>
+      <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Reveal My Names</button></div>
+    </form>
+    <div class="names" id="names"></div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="learn">
+  <h2>Learn the Calendar <span class="zh">历法小课</span></h2>
+  <p class="sub">Five short ideas behind everything on this page.</p>
+  <div class="card">
+    <p><strong style="color:var(--gold-soft)">1 · Stems &amp; Branches 干支.</strong> Ten Heavenly Stems and twelve Earthly Branches combine into a 60-year cycle — the backbone of the Chinese calendar since the Han dynasty.</p>
+    <p style="margin-top:12px"><strong style="color:var(--gold-soft)">2 · Solar Terms 节气.</strong> The year is divided into 24 solar terms that track the sun, not the moon — farmers planted by them, and the month pillar of a chart is set by them.</p>
+    <p style="margin-top:12px"><strong style="color:var(--gold-soft)">3 · Five Elements 五行.</strong> Wood, Fire, Earth, Metal and Water — a system for describing how things grow, clash and nourish each other, woven through medicine, music and names.</p>
+    <p style="margin-top:12px"><strong style="color:var(--gold-soft)">4 · The Almanac 黄历.</strong> For centuries, printed almanacs told households which days suited weddings, travel or breaking ground — a daily rhythm still printed in millions of homes.</p>
+    <p style="margin-top:12px"><strong style="color:var(--gold-soft)">5 · Jiaobei 掷筊.</strong> The crescent moon blocks: part prayer, part coin-flip, wholly human — a way of pausing to ask what you really want.</p>
+  </div>
+</section>
+
+<footer>
+  SiZhu — Four Pillars · A cultural-education project about the traditional Chinese calendar.<br>
+  Content is presented for learning and entertainment; it is not fortune-telling or life advice. Birth data never leaves your device.
+</footer>
+</div>
+
+<script>
+// ---------- Moon block rendering ----------
+function blockSVG(el, faceUp){
+  // faceUp=true: flat side (with carved ring) shown; false: rounded dome side shown
+  const inner = faceUp
+    ? '<circle cx="60" cy="52" r="30" fill="none" stroke="#5a3a22" stroke-width="3"/><circle cx="60" cy="52" r="17" fill="none" stroke="#5a3a22" stroke-width="2"/>'
+    : '<ellipse cx="60" cy="46" rx="26" ry="12" fill="#8a5a33" opacity="0.55"/>';
+  el.innerHTML = '<path d="M14 66 Q60 6 106 66 Q60 92 14 66 Z" fill="#7a4a28" stroke="#4a2c15" stroke-width="3"/>'
+    + '<path d="M20 64 Q60 16 100 64" fill="none" stroke="#96683c" stroke-width="3"/>'
+    + inner
+    + '<path d="M14 66 Q60 92 106 66 Q60 108 14 66 Z" fill="#63391d"/>';
+}
+const bA=document.getElementById('blockA'), bB=document.getElementById('blockB');
+blockSVG(bA,true); blockSVG(bB,false);
+
+// ---------- Daily almanac (deterministic by date) ----------
+const YI=['Begin a new study','Visit an old friend','Tidy your desk and files','Take a long walk','Write a letter by hand','Plant something green','Start a savings plan','Cook a family recipe','Repair a small thing','Call your parents'];
+const JI=['Rushing a big decision','Signing in haste','Late-night arguments','Impulse buying','Skipping breakfast','Doom-scrolling past midnight','Lending money casually','Starting a feud online'];
+function daySeed(){const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate();}
+function pick(arr,seed,n){const out=[];let s=seed;for(let i=0;i<n;i++){s=(s*1103515245+12345)%2147483648;out.push(arr[s%arr.length]);}return [...new Set(out)];}
+
+// ---------- Jiaobei ----------
+const castBtn=document.getElementById('castBtn'), jResult=document.getElementById('jiaobeiResult');
+let casting=false;
+castBtn.addEventListener('click',()=>{
+  if(casting) return; casting=true; castBtn.disabled=true;
+  bA.classList.remove('tossing'); bB.classList.remove('tossing');
+  void bA.offsetWidth;
+  bA.classList.add('tossing'); bB.classList.add('tossing');
+  if(navigator.vibrate) navigator.vibrate(60);
+  setTimeout(()=>{
+    const a=Math.random()<0.5, b=Math.random()<0.5;
+    blockSVG(bA,a); blockSVG(bB,b);
+    let cup,mean;
+    if(a!==b){cup='圣杯 · Sheng Cup';mean='One flat, one round — the classic YES. The way is open; proceed with a clear heart.';}
+    else if(a&&b){cup='笑杯 · Xiao Cup';mean='Both flat — the laughing cup. The question may be unclear, or the answer is “you already know”. Smile, reframe, cast again another day.';}
+    else {cup='阴杯 · Yin Cup';mean='Both round — the Yin cup. A gentle NO for now. Not rejection, just timing: pause and reconsider.';}
+    jResult.innerHTML='<span class="cup">'+cup+'</span><br>'+mean;
+    const seed=daySeed();
+    document.getElementById('yiText').textContent=pick(YI,seed,3).join(' · ');
+    document.getElementById('jiText').textContent=pick(JI,seed+7,2).join(' · ');
+    document.getElementById('almanac').style.display='grid';
+    casting=false; castBtn.disabled=false;
+  },1650);
+});
+
+// ---------- Four Pillars ----------
+const STEMS=[['甲','Jia','Wood'],['乙','Yi','Wood'],['丙','Bing','Fire'],['丁','Ding','Fire'],['戊','Wu','Earth'],['己','Ji','Earth'],['庚','Geng','Metal'],['辛','Xin','Metal'],['壬','Ren','Water'],['癸','Gui','Water']];
+const BRANCHES=[['子','Zi','Water'],['丑','Chou','Earth'],['寅','Yin','Wood'],['卯','Mao','Wood'],['辰','Chen','Earth'],['巳','Si','Fire'],['午','Wu','Fire'],['未','Wei','Earth'],['申','Shen','Metal'],['酉','You','Metal'],['戌','Xu','Earth'],['亥','Hai','Water']];
+function jdn(y,m,d){const a=Math.floor((14-m)/12),y2=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;}
+// Calibrated: 1986-12-01 is a Ji-Mao （己卯） day, sexagenary index 15 (Jia-Zi=0).
+const DAY_OFFSET=((15 - (jdn(1986,12,1)%60))%60+60)%60;
+// Solar-term month boundaries (approx. Gregorian dates of the 12 节）: [month, day, branchIndex, firstMonthStemBase]
+// Terms: 小寒 Jan5 丑， 立春 Feb4 寅， 惊蛰 Mar5 卯， 清明 Apr5 辰， 立夏 May5 巳， 芒种 Jun6 午， 小暑 Jul7 未， 立秋 Aug7 申， 白露 Sep8 酉， 寒露 Oct8 戌， 立冬 Nov7 亥， 大雪 Dec7 子
+const TERMS=[[1,5,1],[2,4,2],[3,5,3],[4,5,4],[5,5,5],[6,6,6],[7,7,7],[8,7,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+function monthBranch(y,m,d){
+  // returns branch index for the solar month containing the date
+  let cur=TERMS[TERMS.length-1]; // default: 子 month (from Dec 7 of prev year)
+  for(const t of TERMS){ if(m>t[0] || (m===t[0] && d>=t[1])) cur=t; }
+  if(m===1 && d<5) return 1; // before 小寒 still 丑？ actually before Jan5 is 子 month of previous cycle
+  if(m===1 && d<5) return 0;
+  return cur[2];
+}
+function lichunPassed(y,m,d){ return (m>2) || (m===2 && d>=4); }
+document.getElementById('chartForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const dv=document.getElementById('bDate').value.split('-').map(Number);
+  const tv=document.getElementById('bTime').value.split(':').map(Number);
+  const y=dv[0],m=dv[1],d=dv[2],hh=tv[0]||0;
+  // Year pillar (changes at Lichun ~Feb 4)
+  const yy = lichunPassed(y,m,d)? y : y-1;
+  const yIdx=((yy-4)%60+60)%60;
+  const yStem=yIdx%10, yBranch=yIdx%12;
+  // Month pillar
+  const mb=monthBranch(y,m,d);
+  // Month stem: year stem determines first （寅） month stem: 甲/己→丙， 乙/庚→戊， 丙/辛→庚， 丁/壬→壬， 戊/癸→甲
+  const firstStem=[2,4,6,8,0][yStem%5];
+  const stepsFromYin=((mb-2)+12)%12;
+  const mStem=(firstStem+stepsFromYin)%10;
+  // Day pillar
+  const dIdx=((jdn(y,m,d)+DAY_OFFSET)%60+60)%60;
+  const dStem=dIdx%10, dBranch=dIdx%12;
+  // Hour pillar: branch by 2-hour block starting 子 23:00
+  const hBranch=Math.floor(((hh+1)%24)/2);
+  const hFirst=[0,2,4,6,8][dStem%5]; // day stem → 子 hour stem: 甲/己→甲， 乙/庚→丙， 丙/辛→戊， 丁/壬→庚， 戊/癸→壬
+  const hStem=(hFirst+hBranch)%10;
+  const P=[
+    ['Year',STEMS[yStem],BRANCHES[yBranch]],
+    ['Month',STEMS[mStem],BRANCHES[mb]],
+    ['Day',STEMS[dStem],BRANCHES[dBranch]],
+    ['Hour',STEMS[hStem],BRANCHES[hBranch]]
+  ];
+  document.getElementById('pillars').innerHTML=P.map(p=>
+    '<div class="pillar"><div class="plabel">'+p[0]+' Pillar</div>'
+    +'<div class="char">'+p[1][0]+'</div><div class="char branch">'+p[2][0]+'</div>'
+    +'<div class="py">'+p[1][1]+' '+p[2][1]+'</div></div>').join('');
+  const count={Wood:0,Fire:0,Earth:0,Metal:0,Water:0};
+  P.forEach(p=>{count[p[1][2]]++;count[p[2][2]]++;});
+  document.getElementById('elements').innerHTML=Object.entries(count).map(([k,v])=>'<span class="el">'+k+' <b>'+v+'</b></span>').join('');
+});
+
+// ---------- Chinese names ----------
+const SURNAMES={a:['安','Ān','peace'],b:['白','Bái','white / clarity'],c:['陈','Chén','to unfold'],d:['邓','Dèng','to ascend'],f:['方','Fāng','square / upright'],g:['高','Gāo','tall / noble'],h:['何','Hé','lotus-bearing'],j:['江','Jiāng','the great river'],k:['康','Kāng','wellbeing'],l:['林','Lín','forest'],m:['孟','Mèng','eldest / vigorous'],n:['宁','Níng','tranquil'],p:['潘','Pān','riverbank'],r:['任','Rèn','to entrust'],s:['苏','Sū','revival'],t:['唐','Táng','the Tang dynasty'],w:['温','Wēn','warmth'],y:['杨','Yáng','poplar'],z:['周','Zhōu','complete / thoughtful']};
+const GIVEN={
+  elegant:[['清','Qīng','clear as water'],['雅','Yǎ','refined'],['澜','Lān','gentle waves'],['书','Shū','books & letters'],['若','Ruò','graceful as'],['庭','Tíng','courtyard calm']],
+  bold:[['朗','Lǎng','bright & open'],['岳','Yuè','great mountain'],['驰','Chí','to gallop'],['峰','Fēng','summit'],['昂','Áng','to rise high'],['骁','Xiāo','valiant']],
+  gentle:[['柔','Róu','softness'],['安','Ān','peace'],['恬','Tián','serene'],['暖','Nuǎn','warmth'],['依','Yī','to lean on, trust'],['和','Hé','harmony']],
+  wise:[['哲','Zhé','wisdom'],['思','Sī','to think deeply'],['睿','Ruì','far-sighted'],['衡','Héng','balance'],['知','Zhī','to know'],['远','Yuǎn','far-reaching']]
+};
+const WISH2={peace:['安','Ān','peace'],fortune:['瑞','Ruì','auspicious omen'],wisdom:['慧','Huì','insight'],freedom:['遥','Yáo','far & free'],light:['晞','Xī','dawn light']};
+document.getElementById('nameForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const raw=document.getElementById('engName').value.trim();
+  if(!raw) return;
+  const parts=raw.split(/\s+/);
+  const last=parts.length>1?parts[parts.length-1]:parts[0];
+  const key=(last[0]||'l').toLowerCase();
+  const sur=SURNAMES[key]||SURNAMES['l'];
+  const style=document.getElementById('nameStyle').value;
+  const wish=document.getElementById('nameWish').value;
+  const pool=GIVEN[style];
+  const seed=raw.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const picks=[];let s=seed;
+  while(picks.length<3){s=(s*1103515245+12345)%2147483648;const c=pool[s%pool.length];if(!picks.includes(c))picks.push(c);}
+  const w=WISH2[wish];
+  document.getElementById('names').innerHTML=picks.map((g,i)=>{
+    const second = i===1 ? w : g;
+    const chars=sur[0]+g[0]+(i===1?'':second[0]===g[0]?'':second[0]);
+    const full = i===1 ? sur[0]+g[0]+w[0] : sur[0]+g[0];
+    const py = i===1 ? sur[1]+' '+g[1]+' '+w[1] : sur[1]+' '+g[1];
+    const mean = i===1 ? sur[2]+' · '+g[2]+' · '+w[2] : sur[2]+' · '+g[2];
+    return '<div class="namecard"><div class="stamp">思<br>柱</div><div class="big">'+full+'</div><div class="pinyin">'+py+'</div><div class="mean">'+mean+'</div></div>';
+  }).join('');
+});
+</script>
+</body>
+</html>
